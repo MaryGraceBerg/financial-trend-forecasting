@@ -9,6 +9,7 @@ data points to identify demand trends and predict 8-week forward projections.
    with trend, weekly seasonality, and promotional spikes (stand-in for real
    sales/demand history — swap `load_real_data()` in `forecasting_model.py`
    once you have an actual CSV export).
+   > **Note:** This repo uses a synthetic 365-day demand dataset for demonstration. The pipeline is built to run on any CSV with a date column and a numeric column (see "Using your own data").
 2. **`forecasting_model.py`** — the core model:
    - Engineers features: time index (trend), cyclical day-of-week encoding
      (weekly seasonality), 7/14-day rolling averages (momentum).
@@ -77,7 +78,12 @@ python main.py --data signups.csv --date-col day --target-col signups --horizon-
 Your CSV just needs:
 - One column of dates (any standard date format, e.g. `2026-01-15`)
 - One numeric column to forecast (revenue, demand, signups, units sold, etc.)
-- Ideally 60+ rows of history — the more history, the more reliable the trend/seasonality estimates (300+ rows, like the resume bullet, is a good target)
+
+## Results
+
+![8-week forecast](output/forecast_plot.png)
+
+[Add your metrics here, e.g., "Test MAE: X, RMSE: Y, R²: Z" from your main.py output.]
 
 ## Next steps / extensions
 

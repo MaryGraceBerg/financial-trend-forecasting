@@ -55,9 +55,10 @@ def engineer_features(df: pd.DataFrame, target_col: str = "demand") -> pd.DataFr
     df["dow_sin"] = np.sin(2 * np.pi * df["day_of_week"] / 7)
     df["dow_cos"] = np.cos(2 * np.pi * df["day_of_week"] / 7)
 
-    # Rolling momentum features (recent trend strength)
-    df["rolling_7"] = df[target_col].rolling(window=7, min_periods=1).mean()
-    df["rolling_14"] = df[target_col].rolling(window=14, min_periods=1).mean()
+    # Rolling momentum features (recent trend strength), shifted one day
+    # so each row only uses past values, never the day being predicted
+    df["rolling_7"] = df[target_col].shift(1).rolling(window=7, min_periods=1).mean()
+    df["rolling_14"] = df[target_col].shift(1).rolling(window=14, min_periods=1).mean()
 
     df["rolling_7"] = df["rolling_7"].bfill()
     df["rolling_14"] = df["rolling_14"].bfill()
