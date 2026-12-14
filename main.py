@@ -145,10 +145,22 @@ def main():
     for spine in ["left", "bottom"]:
         ax.spines[spine].set_color("#c9c2b3")
 
-    ax.set_title(f"{target_col.title()} — What's Coming Next",
-                 fontsize=17, fontweight="bold", color="#3c3833", pad=18, loc="left")
-    ax.text(0, 1.06, f"Last {args.plot_history_days} days vs. the next {args.horizon_weeks} weeks",
-            transform=ax.transAxes, fontsize=10.5, color="#8a8377")
+    ax.set_title(
+        f"{target_col.replace('_', ' ').title()} — What's Coming Next",
+        fontsize=17,
+        fontweight="bold",
+        color="#3c3833",
+        pad=28,
+        loc="left",
+    )
+    ax.text(
+        0,
+        1.02,
+        f"Last {args.plot_history_days} days vs. the next {args.horizon_weeks} weeks",
+        transform=ax.transAxes,
+        fontsize=10.5,
+        color="#8a8377",
+    )
 
     ax.set_ylabel(target_col.title(), fontsize=10.5, color="#5c5748")
     ax.tick_params(colors="#5c5748", labelsize=9.5)
